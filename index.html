@@ -1,0 +1,325 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>당곡고등학교 급식 안내</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 30px 16px;
+      min-height: 100vh;
+      font-family: "Malgun Gothic", sans-serif;
+      background: #f3f6fc;
+      color: #222;
+    }
+
+    .container {
+      max-width: 550px;
+      margin: 50px auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    header h1 {
+      font-size: 30px;
+      margin-bottom: 10px;
+      color: #243b72;
+    }
+
+    header p {
+      color: #777;
+      font-size: 14px;
+    }
+
+    .card {
+      background: white;
+      padding: 28px;
+      border-radius: 18px;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+    }
+
+    .date-box {
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #ddd;
+      border-radius: 9px;
+      font-size: 16px;
+    }
+
+    .meal-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #edf0f7;
+      padding-bottom: 15px;
+    }
+
+    .meal-title h2 {
+      font-size: 21px;
+      margin: 0;
+    }
+
+    .badge {
+      background: #e8efff;
+      color: #3158ad;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    #menu {
+      padding: 20px 0;
+      min-height: 100px;
+      line-height: 2;
+      font-size: 16px;
+    }
+
+    .menu-item {
+      padding: 3px 0;
+    }
+
+    .calorie {
+      background: #f5f7fb;
+      padding: 16px;
+      border-radius: 10px;
+      text-align: center;
+      font-weight: bold;
+      color: #344b7b;
+    }
+
+    .message {
+      text-align: center;
+      color: #888;
+      padding: 30px 5px;
+      line-height: 1.8;
+    }
+
+    .loading {
+      color: #3158ad;
+    }
+
+    footer {
+      text-align: center;
+      color: #999;
+      font-size: 12px;
+      margin-top: 22px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <header>
+      <h1>🍱 오늘의 급식</h1>
+      <p>당곡고등학교 점심 급식 안내</p>
+    </header>
+
+    <main class="card">
+
+      <div class="date-box">
+        <label for="date">📅 급식 날짜 선택</label>
+        <input type="date" id="date">
+      </div>
+
+      <div class="meal-title">
+        <h2>🍚 점심 메뉴</h2>
+        <span class="badge">중식</span>
+      </div>
+
+      <div id="menu" class="message">
+        급식 정보를 불러오는 중입니다.
+      </div>
+
+      <div id="calorie" class="calorie" style="display:none">
+        칼로리 정보
+      </div>
+
+    </main>
+
+    <footer>
+      급식 정보 제공 : 나이스 교육정보 개방 포털
+    </footer>
+
+  </div>
+
+  <script>
+    const API_URL =
+      "https://open.neis.go.kr/hub/mealServiceDietInfo";
+
+    // 학교 정보
+    const SCHOOL_CODE = "7010073";
+    const OFFICE_CODE = "B10";
+
+    const dateInput = document.getElementById("date");
+    const menuBox = document.getElementById("menu");
+    const calorieBox = document.getElementById("calorie");
+
+    // 한국 시간 기준 오늘 날짜
+    function getKoreaToday() {
+      const now = new Date();
+
+      const koreaDate = new Intl.DateTimeFormat(
+        "en-CA",
+        {
+          timeZone: "Asia/Seoul",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit"
+        }
+      ).format(now);
+
+      return koreaDate;
+    }
+
+    // YYYY-MM-DD -> YYYYMMDD
+    function formatDate(date) {
+      return date.replaceAll("-", "");
+    }
+
+    // 화면 초기화
+    function resetScreen(message) {
+      menuBox.className = "message";
+      menuBox.textContent = message;
+      calorieBox.style.display = "none";
+    }
+
+    // 메뉴의 알레르기 번호 제거 및 줄 정리
+    function cleanMenu(menu) {
+      return menu
+        .replace(/<br\s*\/?>/gi, "\n")
+        .replace(/<[^>]*>/g, "")
+        .replace(/\s*\(\s*\d+(?:\s*,\s*\d+)*\s*\)/g, "")
+        .split("\n")
+        .map(item => item.trim())
+        .filter(item => item.length > 0);
+    }
+
+    // 급식 조회
+    async function loadMeal() {
+
+      const selectedDate = dateInput.value;
+
+      if (!selectedDate) {
+        resetScreen("날짜를 선택해 주세요.");
+        return;
+      }
+
+      const ymd = formatDate(selectedDate);
+
+      resetScreen("급식 정보를 불러오는 중입니다...");
+      menuBox.classList.add("loading");
+
+      const params = new URLSearchParams({
+        Type: "json",
+        ATPT_OFCDC_SC_CODE: OFFICE_CODE,
+        SD_SCHUL_CODE: SCHOOL_CODE,
+        MMEAL_SC_CODE: "2",
+        MLSV_YMD: ymd
+      });
+
+      try {
+
+        const response = await fetch(
+          API_URL + "?" + params.toString()
+        );
+
+        if (!response.ok) {
+          throw new Error("서버 응답 오류");
+        }
+
+        const data = await response.json();
+
+        const mealData = data.mealServiceDietInfo;
+
+        // 급식 데이터가 없는 경우
+        if (!mealData || !mealData[1]?.row) {
+          resetScreen(
+            "🍃 해당 날짜에는 급식이 없습니다.\n다른 날짜를 선택해 주세요."
+          );
+          return;
+        }
+
+        // 해당 날짜의 중식 데이터
+        const meal = mealData[1].row.find(
+          item => item.MLSV_YMD === ymd
+        );
+
+        if (!meal) {
+          resetScreen(
+            "🍃 해당 날짜에는 급식이 없습니다."
+          );
+          return;
+        }
+
+        // 메뉴 표시
+        const menuList = cleanMenu(meal.DDISH_NM);
+
+        menuBox.className = "";
+
+        menuBox.replaceChildren();
+
+        menuList.forEach(item => {
+          const div = document.createElement("div");
+          div.className = "menu-item";
+          div.textContent = "• " + item;
+          menuBox.appendChild(div);
+        });
+
+        if (menuList.length === 0) {
+          resetScreen("등록된 메뉴 정보가 없습니다.");
+          return;
+        }
+
+        // 칼로리 표시
+        calorieBox.textContent =
+          "🔥 총 칼로리 : " +
+          (meal.CAL_INFO || "정보 없음");
+
+        calorieBox.style.display = "block";
+
+      } catch (error) {
+
+        console.error(error);
+
+        resetScreen(
+          "급식 정보를 불러오지 못했습니다.\n인터넷 연결을 확인해 주세요."
+        );
+
+      }
+    }
+
+    // 날짜 변경 시 자동 조회
+    dateInput.addEventListener("change", loadMeal);
+
+    // 처음 실행하면 한국 시간 기준 오늘 급식 표시
+    dateInput.value = getKoreaToday();
+
+    loadMeal();
+
+  </script>
+
+</body>
+</html>
