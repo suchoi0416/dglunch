@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -6,397 +7,354 @@
 <title>당곡고등학교 오늘의 급식</title>
 
 <style>
-:root {
-  --navy: #102c68;
-  --blue: #2866c7;
-  --glass: rgba(255,255,255,.83);
-}
-
 * {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  min-height: 100vh;
-  font-family: "Pretendard", "Noto Sans KR", Arial, sans-serif;
-  color: var(--navy);
-  background: #dcecff;
+  font-family: "Noto Sans KR", sans-serif;
+  color: #102d69;
 }
 
 .scene {
   min-height: 100vh;
   position: relative;
   overflow: hidden;
-  isolation: isolate;
   background:
-    linear-gradient(180deg,rgba(10,43,101,.06),rgba(7,27,65,.22)),
-    url('assets/school.webp') center 48%/cover fixed;
+    linear-gradient(rgba(10,40,90,.12),rgba(10,30,70,.30)),
+    url("school.webp") center center / cover no-repeat fixed;
 }
 
-.scene::before {
+.scene::after {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: -1;
   background: linear-gradient(
     180deg,
-    rgba(221,239,255,.34),
-    rgba(10,39,91,.12) 55%,
-    rgba(5,22,55,.36)
+    rgba(255,255,255,.12),
+    transparent 35%,
+    rgba(10,30,70,.15)
   );
+  pointer-events: none;
 }
 
-.topbar {
-  width: min(1180px,calc(100% - 40px));
+header {
+  position: relative;
+  z-index: 3;
+  width: min(1400px, 94%);
   margin: auto;
-  padding: 24px 0;
+  padding: 25px 10px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
 }
 
-.brand {
+.logo-area {
   display: flex;
   align-items: center;
   gap: 15px;
-  color: #09265e;
-  text-shadow: 0 1px 8px #fff;
 }
 
-.brand img {
-  width: 88px;
-  height: 62px;
+.logo-area img {
+  width: 105px;
+  height: 75px;
   object-fit: contain;
+  filter: drop-shadow(0 2px 5px white);
 }
 
-.brand-name {
-  font-size: clamp(20px,3vw,30px);
+.school-name {
+  font-size: 27px;
   font-weight: 900;
+  color: #102d69;
+  text-shadow: 0 1px 5px white;
 }
 
-.brand-en {
-  font-size: 11px;
+.english {
+  font-size: 12px;
   font-weight: 800;
-  letter-spacing: 1.6px;
-  margin-top: 3px;
-}
-
-.motto {
-  font-size: clamp(15px,2vw,25px);
-  font-weight: 800;
-  font-style: italic;
-  color: #102e70;
-  text-shadow: 0 2px 8px white;
-}
-
-.weather-pill {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  border: 1px solid white;
-  border-radius: 30px;
-  padding: 11px 17px;
-  background: rgba(255,255,255,.72);
-  font-weight: 800;
-  white-space: nowrap;
-}
-
-.weather-icon {
-  font-size: 25px;
-}
-
-main {
-  width: min(850px,calc(100% - 30px));
-  margin: 45px auto 40px;
-  text-align: center;
-}
-
-.eyebrow {
-  display: inline-block;
-  padding: 9px 22px;
-  border-radius: 30px;
-  color: white;
-  background: linear-gradient(110deg,#173d89,#377ce0);
-  font-weight: 900;
   letter-spacing: 1px;
 }
 
-h1 {
-  margin: 14px 0 7px;
-  font-size: clamp(38px,6vw,64px);
-  font-weight: 950;
-  letter-spacing: -3px;
-  color: #0d2e70;
-  text-shadow: 0 3px 0 white,0 6px 18px white;
+.slogan {
+  font-size: 25px;
+  font-weight: 800;
+  font-style: italic;
+  text-shadow: 0 2px 8px white;
 }
 
-.subtitle {
-  font-weight: 750;
-  font-size: clamp(14px,2vw,18px);
-  text-shadow: 0 1px 7px white;
-}
-
-.panel {
-  margin: 28px auto 0;
-  padding: 25px;
-  text-align: left;
+.weather {
+  background: rgba(255,255,255,.82);
+  padding: 13px 22px;
+  border-radius: 40px;
   border: 1px solid white;
-  border-radius: 30px;
-  background: var(--glass);
-  box-shadow: 0 18px 55px rgba(10,34,82,.24);
-  backdrop-filter: blur(15px);
+  font-weight: 800;
+  box-shadow: 0 5px 20px #31558a33;
+  white-space: nowrap;
 }
 
-.date-row {
+.weather span {
+  font-size: 23px;
+  margin-right: 7px;
+}
+
+main {
+  position: relative;
+  z-index: 3;
+  width: min(760px, 94%);
+  margin: 50px auto 55px;
+  text-align: center;
+}
+
+.main-title {
+  color: white;
+  font-size: clamp(38px, 6vw, 65px);
+  font-weight: 950;
+  text-shadow:
+    0 3px 3px #123a81,
+    0 5px 15px #173c78;
+  margin-bottom: 8px;
+}
+
+.sub-title {
+  color: white;
+  font-size: 17px;
+  font-weight: 800;
+  text-shadow: 0 2px 8px #163a71;
+  margin-bottom: 35px;
+}
+
+.card {
+  padding: 28px;
+  border-radius: 32px;
+  background: rgba(255,255,255,.82);
+  border: 2px solid rgba(255,255,255,.95);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 15px 55px rgba(10,35,80,.28);
+}
+
+.date-area {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 12px;
   flex-wrap: wrap;
-  padding-bottom: 19px;
-  border-bottom: 1px solid white;
+  gap: 12px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #d7e4fa;
 }
 
-.date-label {
-  font-weight: 900;
-  font-size: 17px;
+.date-area strong {
+  font-size: 18px;
 }
 
-input[type=date] {
-  border: 1px solid #d7e5ff;
-  border-radius: 16px;
-  padding: 12px 16px;
-  background: white;
-  color: #142e65;
-  font: inherit;
+input {
+  border: none;
+  outline: none;
+  border-radius: 15px;
+  padding: 13px 17px;
+  font-size: 16px;
   font-weight: 700;
-  min-width: 190px;
+  color: #17366f;
+  background: white;
+  box-shadow: 0 3px 12px #17366f15;
 }
 
 button {
-  cursor: pointer;
-  border: 0;
-  border-radius: 16px;
-  padding: 12px 20px;
+  border: none;
+  border-radius: 15px;
+  padding: 13px 22px;
+  background: linear-gradient(120deg,#17418f,#4389e8);
   color: white;
-  background: linear-gradient(110deg,#17438f,#3478df);
-  font: inherit;
+  font-size: 15px;
   font-weight: 850;
+  cursor: pointer;
   transition: .2s;
 }
 
 button:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px #17418f55;
 }
 
-.meal-head {
+.meal-title {
+  margin: 22px 0 15px;
+  padding: 15px 20px;
+  border-radius: 17px;
+  background: linear-gradient(100deg,#17428f,#79aaf0);
+  color: white;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin: 18px 0 13px;
-  padding: 13px 18px;
-  border-radius: 18px;
-  color: white;
-  background: linear-gradient(100deg,#17438f,#83b2f2);
-}
-
-.meal-head strong {
-  font-size: clamp(19px,3vw,27px);
-}
-
-.tag {
-  border-radius: 30px;
-  padding: 6px 14px;
-  color: #17438f;
-  background: white;
+  font-size: 23px;
   font-weight: 900;
 }
 
-.menu-box {
+.meal-tag {
+  background: white;
+  color: #17428f;
+  border-radius: 30px;
+  padding: 6px 15px;
+  font-size: 15px;
+}
+
+.menu-area {
+  padding: 18px;
   border-radius: 20px;
-  padding: 17px;
-  background: rgba(255,255,255,.84);
+  background: rgba(255,255,255,.86);
 }
 
 .menu-list {
   display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 10px;
+  grid-template-columns: repeat(2,1fr);
+  gap: 12px;
 }
 
 .menu-item {
+  padding: 14px;
+  border-radius: 15px;
+  background: linear-gradient(120deg,#f7faff,#e8f1ff);
+  font-size: 17px;
+  font-weight: 800;
+  text-align: left;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px 15px;
-  border-radius: 14px;
-  background: linear-gradient(110deg,#f8fbff,#eaf2ff);
-  font-weight: 750;
-  color: #172f68;
+  gap: 12px;
 }
 
-.dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #3980e1;
+.menu-item::before {
+  content: "●";
+  color: #3983e4;
+  font-size: 13px;
 }
 
 .empty {
-  text-align: center;
-  padding: 24px 12px;
-  color: #45618e;
+  padding: 30px 10px;
   font-weight: 750;
+  color: #526c99;
 }
 
-.calories {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  margin-top: 14px;
-  padding: 14px;
+.calorie {
+  margin-top: 16px;
   border-radius: 18px;
-  background: linear-gradient(100deg,#d8e8ff,#a9cbff);
+  padding: 16px;
+  background: linear-gradient(100deg,#dceaff,#b6d2ff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  font-size: 17px;
   font-weight: 850;
 }
 
-.calories b {
-  font-size: clamp(23px,4vw,34px);
+.calorie b {
+  font-size: 30px;
   color: #1454ad;
 }
 
-.status {
-  min-height: 20px;
-  margin-top: 10px;
-  text-align: center;
-  color: #536b92;
-  font-size: 12px;
-}
-
 footer {
+  position: relative;
+  z-index: 3;
   text-align: center;
-  padding: 18px 15px;
+  padding: 20px;
+  background: rgba(10,30,65,.65);
   color: white;
-  background: rgba(7,27,65,.57);
-  font-weight: 650;
+  font-weight: 700;
 }
 
-/* 날씨 효과 */
+/* 날씨 애니메이션 */
 
-.weather-layer {
-  pointer-events: none;
+.weather-effect {
   position: absolute;
   inset: 0;
-  z-index: 2;
   overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
 }
 
-.sun-glow {
+.sun {
   position: absolute;
-  width: 230px;
-  height: 230px;
-  top: 70px;
-  right: 7%;
+  right: 10%;
+  top: 100px;
+  width: 150px;
+  height: 150px;
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    #fffbd4,
-    rgba(255,245,170,.38) 35%,
+    #fff9ba,
+    #ffdf75 25%,
     transparent 70%
   );
-  animation: pulse 4s ease-in-out infinite;
+  animation: sunshine 4s infinite alternate;
 }
 
-@keyframes pulse {
-  50% {
-    transform: scale(1.13);
-    opacity: .7;
+@keyframes sunshine {
+  to {
+    transform: scale(1.3);
+    opacity: .65;
   }
 }
 
-.drop {
+.rain {
   position: absolute;
   top: -30px;
   width: 2px;
-  height: 22px;
-  background: rgba(210,235,255,.8);
-  transform: rotate(13deg);
-  animation: rain linear infinite;
+  height: 24px;
+  background: #d5edff;
+  animation: raining linear infinite;
 }
 
-@keyframes rain {
+@keyframes raining {
   to {
-    transform: translate3d(-70px,110vh,0) rotate(13deg);
+    transform: translate(-50px,110vh);
   }
 }
 
-.flake {
+.snow {
   position: absolute;
-  top: -25px;
+  top: -30px;
   color: white;
-  text-shadow: 0 0 5px #9ccaff;
-  animation: snow linear infinite;
+  font-size: 15px;
+  text-shadow: 0 0 5px #8db9ef;
+  animation: snowing linear infinite;
 }
 
-@keyframes snow {
+@keyframes snowing {
   to {
-    transform: translate3d(35px,110vh,0) rotate(360deg);
+    transform: translate(40px,110vh) rotate(360deg);
   }
 }
 
-.weather-rain .sun-glow,
-.weather-snow .sun-glow {
-  display: none;
-}
-
-.weather-rain::before {
-  background: linear-gradient(
-    180deg,
-    rgba(27,52,85,.30),
-    rgba(14,32,63,.38)
-  ) !important;
-}
-
-.weather-snow::before {
-  background: linear-gradient(
-    180deg,
-    rgba(220,239,255,.20),
-    rgba(28,59,100,.16)
-  ) !important;
-}
-
-@media(max-width:650px) {
-  .topbar {
-    align-items: flex-start;
+@media(max-width:700px) {
+  header {
     flex-wrap: wrap;
-    padding: 16px 0;
-  }
-
-  .motto {
-    order: 3;
-    width: 100%;
+    justify-content: center;
     text-align: center;
   }
 
-  .brand img {
-    width: 68px;
-    height: 50px;
+  .logo-area {
+    justify-content: center;
+  }
+
+  .slogan {
+    width: 100%;
+    font-size: 18px;
   }
 
   main {
-    margin-top: 18px;
+    margin-top: 15px;
   }
 
-  .panel {
+  .card {
     padding: 15px;
   }
 
   .menu-list {
     grid-template-columns: 1fr;
+  }
+
+  .meal-title {
+    font-size: 18px;
   }
 }
 </style>
@@ -406,27 +364,26 @@ footer {
 
 <div class="scene" id="scene">
 
-  <div class="weather-layer" id="weatherLayer">
-    <div class="sun-glow"></div>
+  <div class="weather-effect" id="effects">
+    <div class="sun"></div>
   </div>
 
-  <header class="topbar">
+  <header>
 
-    <div class="brand">
-      <img src="assets/logo.webp" alt="당곡고등학교 교표">
-
+    <div class="logo-area">
+      <img src="logo.webp" alt="당곡고등학교 교표">
       <div>
-        <div class="brand-name">당곡고등학교</div>
-        <div class="brand-en">DANGGOK HIGH SCHOOL</div>
+        <div class="school-name">당곡고등학교</div>
+        <div class="english">DANGGOK HIGH SCHOOL</div>
       </div>
     </div>
 
-    <div class="motto">
+    <div class="slogan">
       꿈을 향해, 함께하는 우리
     </div>
 
-    <div class="weather-pill">
-      <span class="weather-icon" id="weatherIcon">☀️</span>
+    <div class="weather">
+      <span id="weatherIcon">☀️</span>
       <span id="weatherText">날씨 확인 중</span>
     </div>
 
@@ -434,397 +391,235 @@ footer {
 
   <main>
 
-    <div class="eyebrow">
-      ✦ DANGGOK HIGH SCHOOL ✦
+    <div class="main-title">
+      오늘의 급식
     </div>
 
-    <h1>오늘 뭐 먹지?</h1>
-
-    <div class="subtitle">
-      당곡고등학교의 맛있는 점심시간을 확인해 보세요!
+    <div class="sub-title">
+      당곡고등학교의 맛있는 점심시간!
     </div>
 
-    <section class="panel">
+    <section class="card">
 
-      <div class="date-row">
-
-        <span class="date-label">
-          ▦ 날짜 선택하기
-        </span>
-
-        <input type="date" id="mealDate">
-
-        <button id="todayBtn" type="button">
-          ⌂ 오늘
-        </button>
-
+      <div class="date-area">
+        <strong>▦ 날짜 선택하기</strong>
+        <input type="date" id="date">
+        <button onclick="today()">⌂ 오늘</button>
       </div>
 
-      <div class="meal-head">
-        <strong>🍴 오늘의 점심</strong>
-        <span class="tag">중식</span>
+      <div class="meal-title">
+        <span>🍴 오늘의 점심</span>
+        <span class="meal-tag">중식</span>
       </div>
 
-      <div class="menu-box" id="menuBox">
-        <div class="empty">
-          급식 정보를 불러오는 중입니다…
-        </div>
+      <div class="menu-area" id="menu">
+        <div class="empty">급식 정보를 불러오는 중입니다.</div>
       </div>
 
-      <div class="calories">
-        <span>🔥 오늘의 급식 칼로리</span>
-        <b id="calories">-- kcal</b>
+      <div class="calorie">
+        🔥 오늘의 급식 칼로리
+        <b id="kcal">-- kcal</b>
       </div>
-
-      <div class="status" id="status"></div>
 
     </section>
 
   </main>
 
   <footer>
-    당곡고등학교　 |　 DANGGOK HIGH SCHOOL　
-    |　 즐거운 점심시간 되세요! 🍀
+    당곡고등학교　 |　 DANGGOK HIGH SCHOOL
+    <br><br>
+    🍀 즐거운 점심시간 되세요!
   </footer>
 
 </div>
 
 <script>
+const dateInput = document.getElementById("date");
 
-const OFFICE_CODE = 'B10';
-const SCHOOL_CODE = '7010073';
+function getToday() {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Seoul",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).formatToParts(new Date());
 
-const scene = document.getElementById('scene');
-const dateInput = document.getElementById('mealDate');
-const menuBox = document.getElementById('menuBox');
-const calories = document.getElementById('calories');
-const statusText = document.getElementById('status');
-const weatherLayer = document.getElementById('weatherLayer');
+  const p = {};
+  parts.forEach(x => p[x.type] = x.value);
 
-// 한국 날짜 가져오기
-function koreaToday() {
-
-  const parts = new Intl.DateTimeFormat(
-    'en-CA',
-    {
-      timeZone: 'Asia/Seoul',
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit'
-    }
-  ).formatToParts(new Date());
-
-  const get = type =>
-    parts.find(p => p.type === type).value;
-
-  return `${get('year')}-${get('month')}-${get('day')}`;
+  return `${p.year}-${p.month}-${p.day}`;
 }
 
-// 날짜 형식 변경
-function toNeisDate(date) {
-  return date.replaceAll('-', '');
+function today() {
+  dateInput.value = getToday();
+  loadMeal();
 }
 
-// HTML 문자 안전 처리
-function safeText(value) {
+dateInput.value = getToday();
 
-  return String(value).replace(
-    /[&<>"']/g,
-    ch => ({
-      '&': '&amp;',
-      '<': '&lt;',
-      '>': '&gt;',
-      '"': '&quot;',
-      "'": '&#39;'
-    }[ch])
-  );
+dateInput.addEventListener("change", loadMeal);
 
-}
-
-// 급식 정보 가져오기
 async function loadMeal() {
+  const date = dateInput.value;
+  const menu = document.getElementById("menu");
+  const kcal = document.getElementById("kcal");
 
-  const selected = dateInput.value;
+  menu.innerHTML =
+    '<div class="empty">🥄 급식 정보를 불러오는 중입니다.</div>';
 
-  if (!selected) return;
-
-  menuBox.innerHTML =
-    '<div class="empty">🥄 급식 정보를 불러오는 중입니다…</div>';
-
-  calories.textContent = '-- kcal';
-  statusText.textContent = '';
+  kcal.textContent = "-- kcal";
 
   const url = new URL(
-    'https://open.neis.go.kr/hub/mealServiceDietInfo'
+    "https://open.neis.go.kr/hub/mealServiceDietInfo"
   );
 
   url.search = new URLSearchParams({
-
-    Type: 'json',
-
-    ATPT_OFCDC_SC_CODE: OFFICE_CODE,
-
-    SD_SCHUL_CODE: SCHOOL_CODE,
-
-    MMEAL_SC_CODE: '2',
-
-    MLSV_YMD: toNeisDate(selected)
-
+    Type: "json",
+    ATPT_OFCDC_SC_CODE: "B10",
+    SD_SCHUL_CODE: "7010073",
+    MMEAL_SC_CODE: "2",
+    MLSV_YMD: date.replaceAll("-", "")
   });
 
   try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error("서버 오류");
 
-    const response = await fetch(url);
+    const data = await res.json();
+    const row = data.mealServiceDietInfo?.[1]?.row?.[0];
 
-    if (!response.ok) {
-      throw new Error('급식 서버 연결 오류');
-    }
-
-    const data = await response.json();
-
-    const rows = data.mealServiceDietInfo?.[1]?.row;
-
-    if (!rows || !rows.length) {
-
-      menuBox.innerHTML =
-        '<div class="empty">🍀 선택한 날짜에는 등록된 점심 급식 정보가 없습니다.</div>';
-
-      calories.textContent = '정보 없음';
-
+    if (!row) {
+      menu.innerHTML =
+        '<div class="empty">🍀 선택한 날짜에는 급식이 없습니다.</div>';
+      kcal.textContent = "정보 없음";
       return;
-
     }
 
-    const row = rows[0];
-
-    const items = (row.DDISH_NM || '')
+    const foods = (row.DDISH_NM || "")
       .split(/<br\s*\/?\s*>/i)
-      .map(item =>
-        item.replace(/\([^)]*\)/g, '')
-            .replace(/[＊*]/g, '')
-            .trim()
-      )
+      .map(x => x.replace(/\([^)]*\)/g, "").trim())
       .filter(Boolean);
 
-    menuBox.innerHTML = items.length
-
+    menu.innerHTML = foods.length
       ? `<div class="menu-list">
-          ${items.map(item => `
-            <div class="menu-item">
-              <span class="dot"></span>
-              <span>${safeText(item)}</span>
-            </div>
-          `).join('')}
+          ${foods.map(food =>
+            `<div class="menu-item">${escapeHTML(food)}</div>`
+          ).join("")}
         </div>`
+      : '<div class="empty">메뉴 정보가 없습니다.</div>';
 
-      : '<div class="empty">등록된 메뉴가 없습니다.</div>';
+    const calorie = (row.CAL_INFO || "").match(/[\d,]+\s*kcal/i);
 
-    const kcal = (row.CAL_INFO || '')
-      .match(/[\d,]+\s*kcal/i);
-
-    calories.textContent = kcal
-      ? kcal[0].replace(/\s+/g,' ')
-      : '정보 없음';
-
-    statusText.textContent =
-      `${selected.replaceAll('-','.')} 급식 정보`;
+    kcal.textContent = calorie ? calorie[0] : "정보 없음";
 
   } catch (error) {
+    menu.innerHTML =
+      '<div class="empty">급식 정보를 불러오지 못했습니다.<br>인터넷 연결을 확인해 주세요.</div>';
 
-    menuBox.innerHTML =
-      '<div class="empty">급식 정보를 가져오지 못했습니다.<br>인터넷 연결을 확인해 주세요.</div>';
-
-    statusText.textContent =
-      'NEIS 급식정보 API 연결 오류';
-
-    calories.textContent = '-- kcal';
-
+    kcal.textContent = "-- kcal";
     console.error(error);
-
   }
-
 }
 
-// 날씨 종류 구분
-function weatherKind(code) {
-
-  if ([71,73,75,77,85,86].includes(code)) {
-    return 'snow';
-  }
-
-  if (
-    [51,53,55,56,57,61,63,65,66,67,80,81,82,95,96,99]
-    .includes(code)
-  ) {
-    return 'rain';
-  }
-
-  return 'sun';
-
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[c]);
 }
 
-// 날씨 표시
-function weatherLabel(code) {
+/* 날씨 효과 */
 
-  if ([71,73,75,77,85,86].includes(code)) {
-    return ['❄️','눈'];
+function setWeather(type) {
+  const effects = document.getElementById("effects");
+  const icon = document.getElementById("weatherIcon");
+
+  effects.innerHTML = "";
+
+  if (type === "sun") {
+    icon.textContent = "☀️";
+    effects.innerHTML = '<div class="sun"></div>';
   }
 
-  if (
-    [51,53,55,56,57,61,63,65,66,67,80,81,82,95,96,99]
-    .includes(code)
-  ) {
-    return ['🌧️','비'];
-  }
+  if (type === "rain") {
+    icon.textContent = "🌧️";
 
-  if ([1,2,3,45,48].includes(code)) {
-    return ['⛅','구름'];
-  }
-
-  return ['☀️','맑음'];
-
-}
-
-// 비와 눈 애니메이션 만들기
-function addWeatherParticles(kind) {
-
-  weatherLayer.innerHTML =
-    '<div class="sun-glow"></div>';
-
-  if (kind === 'rain') {
-
-    for (let i = 0; i < 85; i++) {
-
-      const el = document.createElement('i');
-
-      el.className = 'drop';
-
-      el.style.left = Math.random() * 100 + '%';
-
-      el.style.animationDuration =
-        (.55 + Math.random() * .65) + 's';
-
-      el.style.animationDelay =
-        (-Math.random() * 2) + 's';
-
-      weatherLayer.appendChild(el);
-
+    for (let i = 0; i < 100; i++) {
+      const drop = document.createElement("i");
+      drop.className = "rain";
+      drop.style.left = Math.random() * 100 + "%";
+      drop.style.animationDuration = (.5 + Math.random()) + "s";
+      drop.style.animationDelay = -Math.random() * 2 + "s";
+      effects.appendChild(drop);
     }
+  }
 
-  } else if (kind === 'snow') {
+  if (type === "snow") {
+    icon.textContent = "❄️";
 
-    for (let i = 0; i < 65; i++) {
-
-      const el = document.createElement('i');
-
-      el.className = 'flake';
-
-      el.textContent = '❄';
-
-      el.style.left = Math.random() * 100 + '%';
-
-      el.style.fontSize =
-        (9 + Math.random() * 13) + 'px';
-
-      el.style.animationDuration =
-        (5 + Math.random() * 8) + 's';
-
-      el.style.animationDelay =
-        (-Math.random() * 10) + 's';
-
-      weatherLayer.appendChild(el);
-
+    for (let i = 0; i < 70; i++) {
+      const flake = document.createElement("i");
+      flake.className = "snow";
+      flake.textContent = "❄";
+      flake.style.left = Math.random() * 100 + "%";
+      flake.style.animationDuration = (5 + Math.random() * 8) + "s";
+      flake.style.animationDelay = -Math.random() * 10 + "s";
+      effects.appendChild(flake);
     }
-
   }
-
-  scene.classList.remove(
-    'weather-rain',
-    'weather-snow'
-  );
-
-  if (kind === 'rain') {
-    scene.classList.add('weather-rain');
-  }
-
-  if (kind === 'snow') {
-    scene.classList.add('weather-snow');
-  }
-
 }
 
-// 현재 날씨 가져오기
 async function loadWeather() {
-
   try {
-
     const url =
-      'https://api.open-meteo.com/v1/forecast' +
-      '?latitude=37.478' +
-      '&longitude=126.951' +
-      '&current=temperature_2m,weather_code' +
-      '&timezone=Asia%2FSeoul';
+      "https://api.open-meteo.com/v1/forecast" +
+      "?latitude=37.478&longitude=126.951" +
+      "&current=temperature_2m,weather_code" +
+      "&timezone=Asia%2FSeoul";
 
-    const response = await fetch(url);
+    const res = await fetch(url);
+    if (!res.ok) throw new Error("날씨 오류");
 
-    if (!response.ok) {
-      throw new Error('날씨 정보 오류');
-    }
-
-    const data = await response.json();
-
-    const temp = Math.round(
-      data.current.temperature_2m
-    );
-
+    const data = await res.json();
+    const temp = Math.round(data.current.temperature_2m);
     const code = data.current.weather_code;
 
-    const [icon,label] = weatherLabel(code);
+    let type = "sun";
+    let label = "맑음";
 
-    document.getElementById('weatherIcon')
-      .textContent = icon;
+    if ([71,73,75,77,85,86].includes(code)) {
+      type = "snow";
+      label = "눈";
+    } else if (
+      [51,53,55,56,57,61,63,65,66,67,80,81,82,95,96,99]
+      .includes(code)
+    ) {
+      type = "rain";
+      label = "비";
+    } else if ([1,2,3,45,48].includes(code)) {
+      type = "sun";
+      label = "구름";
+    }
 
-    document.getElementById('weatherText')
-      .textContent = `서울 ${temp}°C · ${label}`;
+    document.getElementById("weatherText").textContent =
+      `서울 ${temp}°C · ${label}`;
 
-    addWeatherParticles(weatherKind(code));
+    setWeather(type);
 
   } catch (error) {
-
-    document.getElementById('weatherIcon')
-      .textContent = '🌤️';
-
-    document.getElementById('weatherText')
-      .textContent = '서울 날씨 정보';
-
-    addWeatherParticles('sun');
-
+    document.getElementById("weatherText").textContent =
+      "날씨 정보 없음";
+    setWeather("sun");
   }
-
 }
 
-// 날짜 및 버튼 설정
-dateInput.value = koreaToday();
-
-dateInput.addEventListener(
-  'change',
-  loadMeal
-);
-
-document.getElementById('todayBtn')
-  .addEventListener('click', () => {
-
-    dateInput.value = koreaToday();
-
-    loadMeal();
-
-  });
-
-// 처음 실행
 loadMeal();
 loadWeather();
-
 </script>
 
 </body>
 </html>
+
